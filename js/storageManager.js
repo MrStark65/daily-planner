@@ -31,7 +31,12 @@ export class StorageManager {
                 return [];
             }
             
-            return tasks;
+            // A damaged record must not prevent the remaining tasks from loading.
+            return tasks.filter(task =>
+                typeof task?.description === 'string' &&
+                task.description.trim().length > 0 &&
+                (task.time == null || typeof task.time === 'string')
+            );
         } catch (error) {
             console.error('Error loading tasks from storage:', error);
             // Handle corrupted data gracefully
