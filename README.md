@@ -14,7 +14,7 @@ A beautiful, modern web-based daily planner application built with vanilla HTML,
 
 ## Demo
 
-Open `index.html` in your browser to see it in action!
+Follow the [local setup](#installation) to run the planner in your browser.
 
 ## Screenshots
 
@@ -24,19 +24,22 @@ Open `index.html` in your browser to see it in action!
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/YOUR_USERNAME/daily-planner.git
+git clone https://github.com/MrStark65/daily-planner.git
 cd daily-planner
 ```
 
-2. Open `index.html` in your browser:
+2. Serve the project directory over HTTP. The app uses JavaScript modules,
+   which browsers can block when opening HTML directly from disk.
+   With Python 3 installed, run the following from the repository root.
+
 ```bash
-open index.html
-# or
-start index.html
-# or simply double-click the file
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-That's it! No build process or dependencies required.
+   On Windows, you can use `py -3` in place of `python3`.
+
+3. Open [the planner](http://127.0.0.1:8000/) in your browser. Press Ctrl+C
+   in the terminal to stop the server. No build step is required.
 
 ## Usage
 
